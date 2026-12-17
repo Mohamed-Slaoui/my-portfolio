@@ -159,13 +159,6 @@ export default function LandingForm({ initialData }: { initialData: PortfolioDat
           </p>
         </div>
       </Card>
-
-      <div className="flex justify-end">
-        <Button type="submit" loading={saving}>
-          {!saving && <Save size={15} />}
-          {saving ? "Saving..." : "Save Changes"}
-        </Button>
-      </div>
     </form>
   );
 }
