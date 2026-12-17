@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Admin Dashboard
+
+The portfolio content (landing, about, projects, contact, socials) is managed from the dashboard at `/admin/manage/dashboard`.
+
+- Login: `/admin/login` using the `ADMIN_PASSWORD` environment variable.
+- Default content lives in `constants/data.tsx` and is used until data is saved.
+- Data is stored in the Vercel **Global Config** store (`portfolio-store`, key `portfolio`) when `GLOBAL_CONFIG` is configured; otherwise it falls back to `.data/portfolio.json` locally.
+- Uploaded images are stored in **Vercel Blob** (`portfolio-blob-store`) when `BLOB_READ_WRITE_TOKEN` is configured; otherwise they fall back to `public/uploads` locally.
+- Writing to Global Config uses the Vercel REST API, so `VERCEL_API_TOKEN` (and `VERCEL_TEAM_ID` for teams) is required in production.
+
+See `.env.example` for all required environment variables.
+
 ## Getting Started
 
 First, run the development server:

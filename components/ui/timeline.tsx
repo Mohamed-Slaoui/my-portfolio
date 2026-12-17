@@ -1,15 +1,10 @@
 "use client";
 import { isGithubLink } from "@/lib/utils";
+import type { Project } from "@/types/portfolio";
 import { useScroll, useTransform, motion, AnimatePresence } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-interface ImageEntry { src: string; type: "mobile" | "desktop"; }
-interface TimelineEntry {
-  id: number; title: string; subtitle: string; projectName: string;
-  description: string; images: ImageEntry[]; link?: string;
-}
-
-export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
+export const Timeline = ({ data }: { data: Project[] }) => {
   const ref = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
@@ -20,7 +15,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
       const rect = ref.current.getBoundingClientRect();
       setHeight(rect.height);
     }
-  }, [ref]);
+  }, [ref, data]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -61,7 +56,18 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 
             <div className="relative pl-20 pr-4 md:pl-4 w-full">
               <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-500">{item.title}</h3>
-              <p className="mb-8 text-3xl font-bold font-grandslang text-neutral-800 md:text-3xl dark:text-neutral-200">{item.projectName}</p>
+              <div className="mb-8 flex flex-wrap items-center gap-3">
+                <p className="text-3xl font-bold font-grandslang text-neutral-800 md:text-3xl dark:text-neutral-200">{item.projectName}</p>
+                {item.current && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-montserrat text-[10px] font-semibold uppercase tracking-widest text-emerald-400">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                    </span>
+                    Currently working
+                  </span>
+                )}
+              </div>
               <div className="flex flex-wrap items-center gap-4">
                 <motion.button
                   type="button"
@@ -96,7 +102,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
       </div>
 
       <AnimatePresence>
-        {selected && (
+        {selected !== null && (
           <motion.div
             key="overlay"
             initial={{ opacity: 0 }}
@@ -110,7 +116,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
       </AnimatePresence>
 
       <AnimatePresence>
-        {selected && (
+        {selected !== null && (
           <motion.div
             layoutId={`card-${selected}`}
             initial={{ x: "100%" }}
@@ -128,6 +134,12 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                     <div>
                       <p className="text-sm uppercase tracking-[0.18em] text-neutral-500">{project.title}</p>
                       <h2 className="text-3xl md:text-5xl font-bold mt-2">{project.subtitle}</h2>
+                      {project.current && (
+                        <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-montserrat text-[10px] font-semibold uppercase tracking-widest text-emerald-600">
+                          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                          Currently working
+                        </span>
+                      )}
                     </div>
                     <motion.button
                       type="button"
@@ -152,9 +164,9 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                   { project.images.length > 0 && <div className="mt-10 border-t border-neutral-200 pt-7">
                     <h3 className="text-lg md:text-xl font-semibold text-neutral-900">Project Gallery</h3>
                     <div className="mt-4 flex flex-wrap gap-4 md:gap-5 justify-start">
-                      {project.images.map((img) => (
+                      {project.images.map((img, imgIndex) => (
                         <div
-                          key={img.src}
+                          key={`${img.src}-${imgIndex}`}
                           className={img.type === "mobile"
                             ? "w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] min-w-40 max-w-[260px] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 shadow-sm transition-all duration-300 hover:shadow-md"
                             : "w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 shadow-sm transition-all duration-300 hover:shadow-md"}

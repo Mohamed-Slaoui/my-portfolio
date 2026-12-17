@@ -14,8 +14,18 @@ import {
   CodeQuest2,
   CodeQuest3
 } from '@/constants/images'
+import ProfileImage from '@/assets/profile.png';
+import type {
+  AboutData,
+  ContactData,
+  LandingData,
+  NavLink,
+  PortfolioData,
+  Project,
+  SocialLink,
+} from '@/types/portfolio';
 
-export const links = [
+export const links: NavLink[] = [
   {
     name: "About",
     href: "/about",
@@ -43,6 +53,11 @@ export const socials = [
   },
 ]
 
+export const defaultSocials: SocialLink[] = socials.map(({ name, href }) => ({
+  name,
+  href,
+}));
+
 
 const travelAppImages = [
   { src: TravelApp1.src, type: 'mobile' as const },
@@ -59,7 +74,7 @@ export const codeQuestImages = [
 
 
 
-export const data = [
+export const data: Project[] = [
   {
     id: 6,
     title: "2026 – Present",
@@ -69,6 +84,7 @@ export const data = [
       "Built and maintain the corporate website for Marokko Biz of 31.01.12 S.A.R.L, a Danish-owned company operating in Morocco since 2012. The site showcases the company's network across real estate investment, securities trading, IT development, and recruitment, featuring team profiles, job listings, and a contact system.",
     link: "https://marokkobiz.com",
     images: [],
+    current: true,
   },
 
   {
@@ -80,6 +96,7 @@ export const data = [
       "Developed a platform for creating professional, legally compliant rental contracts for residential and commercial properties in Morocco. Features include multi-language support (EN/FR/AR), court-ready PDF generation, secure storage, and full compliance with Moroccan rental laws. Trusted by 500+ Moroccan landlords.",
     link: "https://de-bail.com",
     images: [],
+    current: true,
   },
 
   {
@@ -91,6 +108,7 @@ export const data = [
       "Built a live TV streaming platform featuring multi-language support (EN/FR/AR), a channel lineup including Yahoo Finance, CNN, Bloomberg, and NBC News, plus an archive section and news/ad management dashboard for content publishing.",
     link: "https://marokkobiztv.com/test",
     images: [],
+    current: true,
   },
 
   {
@@ -102,6 +120,7 @@ export const data = [
       "Developed a professional legal research platform for Moroccan legislation. Features include searching across 16,000+ indexed articles from 200+ legal sources, official bulletin metadata, legal texts with version tracking, multi-language support (EN/FR/AR), and direct links to original official documents.",
     link: "https://marocloi.com/test",
     images: [],
+    current: true,
   },
 
   {
@@ -112,7 +131,8 @@ export const data = [
     description:
       "Collaborated with colleagues to build CodeQuest, a Java-based desktop application designed for computer science education. The platform enables professors to create and manage programming problems, while students can solve and test their code directly inside the app. CodeQuest enhances hands-on learning by helping students strengthen their problem-solving and coding skills.",
     images: codeQuestImages,
-    link: "https://github.com/Mohamed-Slaoui/java-quiz-app"
+    link: "https://github.com/Mohamed-Slaoui/java-quiz-app",
+    current: false,
   },
 
   {
@@ -123,6 +143,7 @@ export const data = [
     description:
       "Built a complete mobile Travel App as a personal project. Focused on UI/UX, navigation, content management, and smooth animations.",
     images: travelAppImages,
+    current: false,
   },
 
   {
@@ -136,6 +157,7 @@ export const data = [
       { src: RealEstate1.src, type: 'desktop' as const },
       { src: RealEstate2.src, type: 'desktop' as const },
     ],
+    current: false,
   },
 
   {
@@ -149,6 +171,7 @@ export const data = [
       { src: eLearningPlatform1.src, type: 'desktop' as const },
       { src: eLearningPlatform2.src, type: 'desktop' as const },
     ],
+    current: false,
   },
 
   {
@@ -162,5 +185,74 @@ export const data = [
       { src: CarRentalHero.src, type: 'desktop' as const },
       { src: CarRentalCatalog.src, type: 'desktop' as const },
     ],
+    current: false,
   },
 ];
+
+export const defaultLanding: LandingData = {
+  name: "Mohamed Slaoui",
+  role: "Software Engineer Student",
+  tagline: "Full-stack developer crafting clean, functional digital experiences",
+  profileImage: ProfileImage.src,
+};
+
+export const defaultAbout: AboutData = {
+  intro: "I'm Mohamed, a",
+  highlight: "Software Engineering Student",
+  bio: "Software Engineering student specializing in full-stack development with hands-on experience building production-ready web and mobile applications using Laravel, React, Next.js, and Stripe. Experienced in scalable systems, REST APIs, authentication, and payment integrations, with a strong focus on clean UI and real-world problem solving.",
+  skills: [
+    {
+      label: "Programming Languages",
+      items: ["C", "C++", "Java", "Python", "TypeScript"],
+    },
+    {
+      label: "Frameworks",
+      items: ["Laravel", "Spring Boot", "React", "React Native", "Next.js"],
+    },
+    {
+      label: "Databases",
+      items: ["MySQL"],
+    },
+    {
+      label: "Tools & Tech",
+      items: ["Stripe", "Socket.IO", "Prisma", "Redux", "Sanity CMS", "Tailwind CSS"],
+    },
+  ],
+  education: [
+    {
+      degree: "Software Engineering Degree",
+      school: "ENSIASD, TAROUDANT",
+      period: "2024 - Present",
+    },
+    {
+      degree: "Diploma in Computer Science",
+      school: "EST, ESSAOUIRA",
+      period: "2022 - 2024",
+    },
+    {
+      degree: "Baccalaureate in Physics and Chemistry",
+      school: "",
+      period: "2021 - 2022",
+    },
+  ],
+};
+
+export const defaultContact: ContactData = {
+  subtitle:
+    "Have an idea, internship opportunity, or collaboration in mind? Let's build something meaningful together.",
+  description:
+    "I'm currently open to internships, freelance work, and exciting software projects.",
+  email: "mohamedslaoui18@gmail.com",
+  phone: "+212 680 615 618",
+  location: "Morocco",
+};
+
+export const defaultPortfolioData: PortfolioData = {
+  landing: defaultLanding,
+  about: defaultAbout,
+  projects: data,
+  contact: defaultContact,
+  socials: defaultSocials,
+  links,
+  updatedAt: "",
+};

@@ -1,11 +1,16 @@
 "use client";
-import { socials } from "@/constants/data";
+import { defaultSocials } from "@/constants/data";
+import { getSocialIcon } from "@/lib/social-icons";
+import type { SocialLink } from "@/types/portfolio";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 
-const SidebarVertical = () => {
+interface SidebarVerticalProps {
+  socials?: SocialLink[];
+}
+
+const SidebarVertical = ({ socials = defaultSocials }: SidebarVerticalProps) => {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
   const isHome = pathname === "/";
@@ -24,14 +29,14 @@ const SidebarVertical = () => {
           {isHome ? (
             socials.map((social) => (
               <Link
-                key={social.name}
+                key={`${social.name}-${social.href}`}
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
                 className="group flex items-center justify-center size-7 border border-current/60 rounded-lg transition-all duration-300 hover:scale-110"
               >
                 <span className="text-sm transition-transform duration-300 group-hover:scale-110">
-                  {social.icon}
+                  {getSocialIcon(social.name, { size: 16 })}
                 </span>
               </Link>
             ))
@@ -70,14 +75,14 @@ const SidebarVertical = () => {
           {isHome ? (
             socials.map((social) => (
               <Link
-                key={social.name}
+                key={`${social.name}-${social.href}`}
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
                 className="group flex items-center justify-center size-8 border border-current rounded-lg transition-all duration-300 hover:scale-110"
               >
                 <span className="text-lg transition-transform duration-300 group-hover:scale-110">
-                  {social.icon}
+                  {getSocialIcon(social.name, { size: 20 })}
                 </span>
               </Link>
             ))
